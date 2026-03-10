@@ -1,87 +1,101 @@
+// src/routes/index.tsx
 import { createFileRoute } from '@tanstack/react-router'
+import { useState } from 'react'
 
-export const Route = createFileRoute('/')({ component: App })
+import { StatusBar }   from '../components/StatusBar'
+import { AppHeader }   from '../components/AppHeader'
+import { HeroCard }    from '../components/HeroCard'
+import { MonthBars }   from '../components/MonthBars'
+import { BudgetCard }  from '../components/BudgetCard'
+import { ExpenseCard } from '../components/ExpenseCard'
+import { BottomNav }   from '../components/BottomNav'
+import { ChatFab }     from '../components/ChatFab'
+import { ChatDrawer }  from '../components/ChatDrawer'
 
-function App() {
+import {
+  stats,
+  expenses,
+  monthlyData,
+  toasts,
+  initialMessages,
+  suggestions,
+} from '../data/mock'
+
+export const Route = createFileRoute('/')({
+  component: HomePage,
+})
+
+function HomePage() {
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
   return (
-    <main className="page-wrap px-4 pb-8 pt-14">
-      <section className="island-shell rise-in relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-14">
-        <div className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(79,184,178,0.32),transparent_66%)]" />
-        <div className="pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(47,106,74,0.18),transparent_66%)]" />
-        <p className="island-kicker mb-3">TanStack Start Base Template</p>
-        <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-[var(--sea-ink)] sm:text-6xl">
-          Start simple, ship quickly.
-        </h1>
-        <p className="mb-8 max-w-2xl text-base text-[var(--sea-ink-soft)] sm:text-lg">
-          This base starter intentionally keeps things light: two routes, clean
-          structure, and the essentials you need to build from scratch.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href="/about"
-            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-[var(--lagoon-deep)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
-          >
-            About This Starter
-          </a>
-          <a
-            href="https://tanstack.com/router"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-[rgba(23,58,64,0.2)] bg-white/50 px-5 py-2.5 text-sm font-semibold text-[var(--sea-ink)] no-underline transition hover:-translate-y-0.5 hover:border-[rgba(23,58,64,0.35)]"
-          >
-            Router Guide
-          </a>
+    <div
+      className="relative overflow-hidden"
+      style={{
+        width: '100%',
+        minHeight: '100dvh',
+        maxWidth: 430,
+        margin: '0 auto',
+        background: 'var(--bg)',
+      }}
+    >
+      {/* Scrollable content */}
+      <div
+        className="overflow-y-auto"
+        style={{
+          height: '100dvh',
+          paddingBottom: 80,
+          filter: drawerOpen ? 'blur(1px)' : 'none',
+          transition: 'filter 0.2s ease',
+          pointerEvents: drawerOpen ? 'none' : 'auto',
+        }}
+      >
+        <StatusBar />
+        <AppHeader />
+        <HeroCard
+          stats={{
+            balance:     stats.balance,
+            income:      stats.income,
+            spent:       stats.spent,
+            vsLastMonth: stats.vsLastMonth,
+          }}
+        />
+        <MonthBars data={monthlyData} />
+        <BudgetCard used={stats.budgetUsed} total={stats.budgetTotal} />
+
+        {/* Section header */}
+        <div className="flex justify-between items-center px-[22px] pb-3">
+          <span className="text-[15px] font-bold" style={{ color: 'var(--text)' }}>
+            Recent Expenses
+          </span>
+          <span className="text-[12px] font-medium cursor-pointer" style={{ color: 'var(--primary)' }}>
+            See all →
+          </span>
         </div>
-      </section>
 
-      <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          [
-            'Type-Safe Routing',
-            'Routes and links stay in sync across every page.',
-          ],
-          [
-            'Server Functions',
-            'Call server code from your UI without creating API boilerplate.',
-          ],
-          [
-            'Streaming by Default',
-            'Ship progressively rendered responses for faster experiences.',
-          ],
-          [
-            'Tailwind Native',
-            'Design quickly with utility-first styling and reusable tokens.',
-          ],
-        ].map(([title, desc], index) => (
-          <article
-            key={title}
-            className="island-shell feature-card rise-in rounded-2xl p-5"
-            style={{ animationDelay: `${index * 90 + 80}ms` }}
-          >
-            <h2 className="mb-2 text-base font-semibold text-[var(--sea-ink)]">
-              {title}
-            </h2>
-            <p className="m-0 text-sm text-[var(--sea-ink-soft)]">{desc}</p>
-          </article>
-        ))}
-      </section>
+        <div className="flex flex-col gap-2 px-[18px]">
+          {expenses.map((expense) => (
+            <ExpenseCard key={expense.id} expense={expense} />
+          ))}
+        </div>
+      </div>
 
-      <section className="island-shell mt-8 rounded-2xl p-6">
-        <p className="island-kicker mb-2">Quick Start</p>
-        <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--sea-ink-soft)]">
-          <li>
-            Edit <code>src/routes/index.tsx</code> to customize the home page.
-          </li>
-          <li>
-            Update <code>src/components/Header.tsx</code> and{' '}
-            <code>src/components/Footer.tsx</code> for brand links.
-          </li>
-          <li>
-            Add routes in <code>src/routes</code> and tweak visual tokens in{' '}
-            <code>src/styles.css</code>.
-          </li>
-        </ul>
-      </section>
-    </main>
+      {/* Fixed bottom nav */}
+      <BottomNav active="home" />
+
+      {/* FAB — hidden when drawer is open */}
+      {!drawerOpen && (
+        <ChatFab onClick={() => setDrawerOpen(true)} />
+      )}
+
+      {/* Chat drawer */}
+      <ChatDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        messages={initialMessages}
+        toasts={toasts}
+        suggestions={suggestions}
+      />
+    </div>
   )
 }
