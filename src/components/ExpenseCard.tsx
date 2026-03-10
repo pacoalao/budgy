@@ -1,9 +1,9 @@
 // src/components/ExpenseCard.tsx
-import type { Expense } from '../data/mock'
+import type { Category, Expense } from '../data/mock'
 
 type Props = { expense: Expense }
 
-const CATEGORY_EMOJI: Record<string, string> = {
+const CATEGORY_EMOJI: Record<Category, string> = {
   food:      '🍔',
   transport: '🚗',
   shopping:  '🛍️',
@@ -11,7 +11,7 @@ const CATEGORY_EMOJI: Record<string, string> = {
   health:    '💊',
 }
 
-const CATEGORY_BG: Record<string, string> = {
+const CATEGORY_BG: Record<Category, string> = {
   food:      'rgba(249,115,22,0.15)',
   transport: 'rgba(59,130,246,0.15)',
   shopping:  'rgba(139,92,246,0.15)',
@@ -19,7 +19,7 @@ const CATEGORY_BG: Record<string, string> = {
   health:    'rgba(16,185,129,0.15)',
 }
 
-const CATEGORY_LABEL: Record<string, string> = {
+const CATEGORY_LABEL: Record<Category, string> = {
   food:      'Food',
   transport: 'Transport',
   shopping:  'Shopping',
