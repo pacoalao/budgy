@@ -1,4 +1,4 @@
-/* src/styles/tokens.css */
+/* Budget Tracker — design tokens */
 :root {
   --bg:           #0F172A;
   --surface:      #1A2440;
@@ -32,19 +32,6 @@
   --radius-xl:    28px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Scrollbars */
-::-webkit-scrollbar { display: none; }
-* { scrollbar-width: none; }
-
 /* Drawer slide-up */
 @keyframes drawerUp {
   from { transform: translateY(100%); }
@@ -58,7 +45,7 @@ body {
 }
 
 /* FAB pulse ring */
-@keyframes pulse {
+@keyframes fabPulse {
   0%   { transform: scale(1);   opacity: 1; }
   100% { transform: scale(1.9); opacity: 0; }
 }
